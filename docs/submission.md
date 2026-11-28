@@ -76,7 +76,7 @@
 - **Execution：** 价格源事件、Lasna 反应交易、Sepolia callback 均有链上交易和事件。
 - **Integration：** Reactive 合约判断阈值并请求跨链回调；Vault 复核价格后转移代币。
 - **Usefulness：** 可复用的价格触发资产退回模式。当前版本不消除同一代币的价格风险，视频与提交文字需如实说明。
-- **Craft：** 合约分层、单测用例、部署脚本和复现说明。2026-11-25 本机复测被 Windows Application Control 拦截 Hardhat EDR 原生模块，未能重新验证历史“15 passing”结果。
+- **Craft：** 合约分层、单测用例、部署脚本和复现说明。2026-11-28 本机 `npx hardhat test` 复跑通过，15 passing（约 3s）；并新增 GitHub Actions CI，推送后自动编译并运行同一套测试，评审无需本地环境即可看到结果。
 
 ## 剩余动作
 

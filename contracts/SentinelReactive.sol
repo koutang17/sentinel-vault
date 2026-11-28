@@ -5,7 +5,7 @@ import "../lib/reactive-lib-omni/src/interfaces/ISystemContract.sol";
 import "../lib/reactive-lib-omni/src/base/AbstractReactive.sol";
 
 /// @title SentinelReactive
-/// @notice Watches the MockOracle price on the origin chain (Base Sepolia) and, when the
+/// @notice Watches the MockOracle price on the origin chain (Ethereum Sepolia) and, when the
 /// price crosses the stop-loss or take-profit threshold, requests a callback to the
 /// SentinelVault on the destination chain.
 contract SentinelReactive is AbstractReactive {

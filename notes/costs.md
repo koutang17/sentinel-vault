@@ -66,4 +66,4 @@ cast call 0x8888888888888888888888888888888888888888 "reserves(address)" 0x31297
 3. **留够余额、关注 debt**：余额耗尽会进入 debt → blocklist 停摆；要在 README 写清充值与 `coverDebt()` 恢复方式（见 README「Failure modes」段）。
 4. **回调 gas 要够最低 100,000**：低于该下限的回调请求会被系统忽略，所以 `GAS_LIMIT` 要设得足够高（本项目 `SentinelReactive` 设为 500,000）。
 
-复现脚本（只读，仓库内可跑，无需私钥）：`node tmp_gas.js`（提交后已删除，逻辑等价于上方 cast 命令）。
+复现方式（只读，无需私钥）：直接执行上方三条 `cast call` 命令即可，不依赖任何一次性脚本。

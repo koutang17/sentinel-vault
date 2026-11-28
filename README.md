@@ -2,6 +2,12 @@
 
 Price-triggered ERC-20 vault release for the [Reactive Omni Buildathon](https://dorahacks.io/hackathon/reactive-omni-buildathon/detail), track **Set It and Forget It**.
 
+![License: MIT](https://img.shields.io/badge/license-MIT-0a1e46)
+![Tests: 15 passing](https://img.shields.io/badge/tests-15%20passing-1a6a3a)
+![Networks: Sepolia + Reactive Lasna](https://img.shields.io/badge/networks-Sepolia%20%2B%20Reactive%20Lasna-1e5ac4)
+
+**Contents:** [What it does](#what-it-does) · [Architecture](#architecture) · [Live deployment](#live-testnet-deployment) · [Reproduce](#reproduce-from-a-fresh-deployment) · [Camp micro-demos](#共学营小实验xfers-监控与动态订阅) · [AI usage](#ai-usage-and-verification) · [Scope and limits](#scope-and-limits) · [Failure modes](#failure-modes-出问题怎么办)
+
 > Testnet proof of concept. The current version returns the **same token** to the owner's wallet when a threshold is crossed. It does not swap the token or remove market price exposure, so it is not a financial stop-loss or realized take-profit order.
 
 ## What it does
@@ -133,6 +139,22 @@ cast call 0x6D38Ec4aF68b8ea069a6C21970f76426FbAb2b65 "active()(bool)" --rpc-url 
 - The demo uses one owner and one vault. Multi-user operation is not implemented.
 
 A future version could use a production oracle and swap into a different asset. Neither is part of the deployed evidence above.
+
+## AI usage and verification
+
+This repository was built during the camp with AI coding assistance. Because the buildathon asks entrants to state which parts were AI-generated and how they were checked, here is the split explicitly.
+
+**AI-assisted (drafts, reviewed and edited by the owner before use):** Solidity scaffolding for `SentinelReactive`, `SentinelVault` and the mocks; the Hardhat deploy, demo and evidence scripts; the unit tests; the README and `docs/` write-ups; and the Demo Day deck.
+
+**Owner-decided (not delegated):** the project direction and track choice; the settlement model (return the same token to the owner rather than swap it); the guard-rail design — one-shot `triggered` latch, price re-check in the vault, proxy-only callback; the stated scope limits; and every transaction that was signed and sent.
+
+**How the result is verified without trusting either party:**
+
+1. `npm test` — 15 Hardhat unit tests cover the happy path, in-band rejection, duplicate callbacks, spoofed senders and invalid thresholds. Runs on a local Hardhat network; no key, no testnet.
+2. `npm run public:evidence` — reads the three public receipts and both contract states through public RPC only. No wallet, no private key, no write.
+3. Block explorers — every hash in [docs/submission.md](docs/submission.md) opens on Sepolia Etherscan or Reactscan and can be checked by hand.
+
+Every figure quoted on this page (price `0.94`, `500 sUSD`, `triggered = true`) comes from those public reads, not from an AI transcript.
 
 ## Failure modes (出问题怎么办)
 
