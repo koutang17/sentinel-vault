@@ -12,7 +12,7 @@
 
 **Repository:** https://github.com/koutang17/sentinel-vault
 
-**Demo video:** 待填公开链接（时长必须少于 3 分钟）
+**Demo video:** https://raw.githubusercontent.com/koutang17/sentinel-vault/main/docs/demo-video.mp4 （2 分 14 秒，少于 3 分钟）
 
 ## 部署地址
 
@@ -59,7 +59,7 @@
 | 已部署合约地址 | ✅ 见上表 |
 | 源事件 → Reactive → callback 交易 | ✅ 见上表 |
 | README 复现说明 | ✅ 指向 Ethereum Sepolia 与 Lasna |
-| 少于 3 分钟的公开视频 | ⬜ 待录制真实命令与链上证据演示并上传 |
+| 少于 3 分钟的公开视频 | ✅ [docs/demo-video.mp4](https://raw.githubusercontent.com/koutang17/sentinel-vault/main/docs/demo-video.mp4)，2 分 14 秒 |
 | DoraHacks 项目正式提交 | ⬜ 待提交；账号内状态未核验 |
 
 ## 演示视频分镜（目标少于 3 分钟）
